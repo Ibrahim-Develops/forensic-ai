@@ -1,0 +1,15 @@
+# Secrets and case data must never be shared
+.env
+data/
+
+# Large downloads, recreated by setup.bat
+runtime/
+.venv/
+node_modules/
+
+# Generated
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo

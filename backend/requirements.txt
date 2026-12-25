@@ -1,0 +1,36 @@
+# Web backend
+fastapi==0.167.0
+uvicorn[standard]==0.46.0
+python-multipart
+pydantic-settings
+email-validator
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+bcrypt==5.1.0
+pyjwt==2.15.1
+
+# NLP attribute extraction. The English model is installed by scripts/setup.py
+spacy==3.8.21
+
+# PDF reports and image labels
+reportlab==5.1.3
+pillow>=11
+
+# PostgreSQL server binaries, so no separate database install is needed
+pixeltable-pgserver==0.7.2
+
+# HTTPS certificate for start.bat https
+cryptography
+
+# GPU worker. PyTorch is installed first by scripts/setup.py, because the CUDA build
+# comes from its own package index.
+diffusers==0.43.0
+transformers==5.27.0
+accelerate==1.16.0
+safetensors
+numpy
+
+# Tests
+pytest
+httpx
+pypdf

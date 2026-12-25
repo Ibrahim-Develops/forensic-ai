@@ -1,0 +1,95 @@
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-bench text-ink;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-screen font-sans text-base antialiased;
+    font-feature-settings: 'tnum' 1;
+  }
+  h1, h2, h3 {
+    font-stretch: 112%;
+    @apply font-semibold;
+    text-wrap: balance;
+  }
+  h1 { @apply text-2xl; letter-spacing: -0.012em; }
+  h2 { @apply text-lg; }
+
+  /* One visible focus ring everywhere: yellow with a dark line, so it shows on white, grey and black */
+  :focus-visible {
+    outline: 3px solid theme('colors.marker.DEFAULT');
+    outline-offset: 1px;
+    box-shadow: 0 0 0 1px theme('colors.ink.DEFAULT');
+  }
+  fieldset { min-width: 0; } /* browsers make it as wide as its widest content */
+  ::selection { background: theme('colors.marker.DEFAULT'); color: theme('colors.ink.DEFAULT'); }
+}
+
+@layer components {
+  .sheet { @apply bg-sheet shadow-sheet; }
+
+  .button {
+    @apply inline-flex min-h-[2.625rem] items-center justify-center gap-2 whitespace-nowrap rounded border border-ink px-4 py-1.5
+      font-medium transition-colors;
+  }
+  .button:disabled { @apply cursor-not-allowed opacity-45; }
+  .button-main { @apply bg-ink text-sheet; }
+  .button-main:hover:not(:disabled) { @apply bg-ink-soft; }
+  .button-plain { @apply bg-sheet text-ink; }
+  .button-plain:hover:not(:disabled) { @apply bg-bench-light; }
+  .button-danger { @apply border-alert bg-sheet text-alert; }
+  .button-danger:hover:not(:disabled) { @apply bg-alert-pale; }
+  .button-small { @apply min-h-[2rem] px-2.5 py-1 text-sm; }
+
+  .link { @apply font-medium underline decoration-rule decoration-2 underline-offset-4; }
+  .link:hover { @apply decoration-ink; }
+
+  .field {
+    @apply block w-full rounded border border-lead bg-sheet px-3 py-2 text-ink placeholder:text-lead;
+  }
+  .field:disabled { @apply bg-bench-light text-lead; }
+  input.field, select.field { @apply h-[2.625rem] py-0; } /* text, date and list fields look alike in a row */
+  select.field { @apply pr-8; }
+  input.field-small, select.field-small { @apply h-8 w-auto px-2 text-sm; }
+
+  /* A version number looks like the numbered markers placed beside evidence */
+  .marker {
+    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+    @apply inline-flex h-7 min-w-[2.1rem] items-center justify-center bg-marker px-2 font-bold leading-none text-ink;
+    font-stretch: 100%;
+  }
+  .marker-small { @apply h-5 min-w-[1.6rem] text-xs; }
+  .marker-large { @apply h-10 min-w-[3rem] text-xl; }
+
+  .table-plain { @apply w-full text-left text-sm; }
+  .table-plain th { @apply border-b-2 border-ink px-3 py-2 align-bottom font-semibold; }
+  .table-plain td { @apply border-b border-rule px-3 py-2 align-top; }
+}
+
+@layer utilities {
+  .scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+}
+
+/* The outline draws itself once on the sign-in page */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.draws-itself path {
+  stroke-dasharray: 1;
+  animation: draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation-delay: calc(var(--order) * 55ms);
+}
+
+@keyframes turn { to { transform: rotate(1turn); } }
+.turning { animation: turn 0.9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+  .turning { animation-duration: 3s !important; }
+}
